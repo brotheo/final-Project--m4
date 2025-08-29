@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Python Lists & Dictionaries — Activities + Final Projects</title>
+  <style>
+    :root{
+      --bg:#0f172a;
+      --card:#0b1220;
+      --muted:#94a3b8;
+      --accent:#22c55e;
+      --accent2:#60a5fa;
+      --panel:#111827;
+      --text:#e6eef8;
+      --gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      --shadow: 0 8px 32px rgba(0,0,0,0.3);
+      --hover-shadow: 0 12px 40px rgba(0,0,0,0.4);
+    }
+    *{box-sizing:border-box}
+    body{
+      font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', Arial;
+      margin:0;
+      background: linear-gradient(180deg,#071024 0%, #071229 50%, #0f172a 100%);
+      color:var(--text);
+      padding:28px;
+      line-height:1.6;
+    }
+    header{
+      max-width:1100px;
+      margin:0 auto 32px;
+      padding:24px;
+      background: var(--gradient);
+      border-radius:16px;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+    header::before{
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="25" cy="25" r="1" fill="rgba(255,255,255,0.1)"/><circle cx="75" cy="75" r="1" fill="rgba(255,255,255,0.05)"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>');
+      opacity: 0.3;
+    }
+    header > *{position: relative; z-index: 1;}
+    h1{
+      font-size:2rem;
+      margin:0 0 12px;
+      font-weight:700;
+      background: linear-gradient(45deg, #ffffff, #e6eef8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    p.lead{
+      color:#dbeafe;
+      margin:0 0 18px;
+      font-size:1.1rem;
+      font-weight:400;
+    }
+    .container{
+      max-width: 1200px;
+      margin: 0 auto;
+      display: block;
+    }
+    .panel{
+      background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));
+      border:1px solid rgba(255,255,255,0.08);
+      padding:24px;
+      border-radius:16px;
+      box-shadow: var(--shadow);
+      transition: all 0.3s ease;
+    }
+    .panel:hover{
+      box-shadow: var(--hover-shadow);
+      transform: translateY(-2px);
+    }
+
+    /* Activities list */
+    .activities{
+      display:grid;
+      gap:16px;
+    }
+    .act{
+      padding:20px;
+      border-radius:12px;
+      background: linear-gradient(135deg, rgba(255,255,255,0.05), rgba(255,255,255,0.02));
+      border:1px solid rgba(255,255,255,0.06);
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+    .act:hover{
+      background: linear-gradient(135deg, rgba(255,255,255,0.08), rgba(255,255,255,0.04));
+      border-color: rgba(34,197,94,0.3);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(34,197,94,0.15);
+    }
+    .act .meta{
+      display:flex;
+      gap:12px;
+      align-items:center;
+      margin-bottom:10px;
+    }
+    .chip{
+      font-size:.8rem;
+      padding:8px 12px;
+      border-radius:20px;
+      background: var(--gradient);
+      color:white;
+      font-weight:600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .act strong{
+      font-size:1.1rem;
+      color:#ffffff;
+    }
+    .act p{
+      margin:0;
+      color:#dbeafe;
+      font-size:1rem;
+    }
+
+    /* Right column */
+    .final-title{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      margin-bottom:16px;
+    }
+    h2{
+      margin:0;
+      font-size:1.5rem;
+      font-weight:600;
+      color:#ffffff;
+    }
+    .project{
+      margin-bottom:20px;
+      padding:20px;
+      border-radius:12px;
+      background: linear-gradient(135deg, rgba(96,165,250,0.05), rgba(34,197,94,0.05));
+      border:1px solid rgba(255,255,255,0.08);
+      transition: all 0.3s ease;
+    }
+    .project:hover{
+      background: linear-gradient(135deg, rgba(96,165,250,0.08), rgba(34,197,94,0.08));
+      border-color: rgba(96,165,250,0.3);
+      transform: translateY(-1px);
+    }
+    .project h3{
+      margin:0 0 8px;
+      font-size:1.2rem;
+      color:#ffffff;
+      font-weight:600;
+    }
+    .project .section{
+      margin:12px 0;
+      padding-left:16px;
+      border-left:3px solid var(--accent);
+    }
+    ul.steps{
+      margin:8px 0 16px 20px;
+    }
+    .small{
+      font-size:.95rem;
+      color:var(--muted);
+    }
+
+    /* Rubric */
+    .rubric{
+      margin-top:16px;
+      padding:20px;
+      border-radius:12px;
+      background: linear-gradient(135deg, rgba(255,255,255,0.04), rgba(255,255,255,0.02));
+      border:1px solid rgba(255,255,255,0.08);
+    }
+    .rubric li{
+      margin:8px 0;
+      padding:4px 0;
+    }
+    .rubric h4{
+      margin:0 0 12px;
+      color:#ffffff;
+      font-weight:600;
+    }
+
+    footer{
+      max-width:1100px;
+      margin:32px auto 0;
+      color:var(--muted);
+      text-align:center;
+      padding:20px;
+      background: rgba(255,255,255,0.02);
+      border-radius:12px;
+      border:1px solid rgba(255,255,255,0.06);
+    }
+
+    /* Responsive */
+    @media (max-width:980px){
+      h1{font-size:1.5rem;}
+      .panel{padding:20px;}
+    }
+
+    /* Animations */
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .act, .project {
+      animation: fadeInUp 0.6s ease-out;
+    }
+    .act:nth-child(odd) { animation-delay: 0.1s; }
+    .act:nth-child(even) { animation-delay: 0.2s; }
+    .project:nth-child(1) { animation-delay: 0.3s; }
+    .project:nth-child(2) { animation-delay: 0.4s; }
+    .project:nth-child(3) { animation-delay: 0.5s; }
+    .project:nth-child(4) { animation-delay: 0.6s; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🎯 Python Activities — Choose One & Code It!</h1>
+    <p class="lead"><strong>YOUR MISSION:</strong> Choose <em>ONE</em> of the 15 activities below and <em>write the complete Python code yourself</em>. Use lists and/or dictionaries to build a working application. This is your chance to show what you've learned!</p>
+    <div style="background: rgba(255,255,255,0.1); padding: 16px; border-radius: 12px; margin-top: 16px; border-left: 4px solid var(--accent);">
+      <h3 style="margin: 0 0 8px; color: #ffffff; font-size: 1.1rem;">📋 What You'll Submit:</h3>
+      <ul style="margin: 0; padding-left: 20px; color: #dbeafe;">
+        <li><strong>Python file</strong> with your complete working code</li>
+        <li><strong>README.txt</strong> explaining your approach and data structures</li>
+        <li><strong>Demo screenshots</strong> showing your program running</li>
+      </ul>
+    </div>
+  </header>
+
+  <div class="container">
+
+    <!-- CODING GUIDANCE SECTION -->
+    <section class="panel" style="margin-bottom: 24px; background: linear-gradient(135deg, rgba(34,197,94,0.1), rgba(96,165,250,0.1)); border: 2px solid rgba(34,197,94,0.3);">
+      <h2 style="margin-top: 0; color: #ffffff;">🛠️ Coding Guidelines & Tips</h2>
+
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+        <div>
+          <h3 style="color: var(--accent); margin-bottom: 12px;">📁 File Structure</h3>
+          <ul style="color: #dbeafe; margin: 0;">
+            <li>Create <code style="background: rgba(0,0,0,0.3); padding: 2px 6px; border-radius: 4px;">project_name.py</code> as your main file</li>
+            <li>Use meaningful variable names (e.g., <code>shopping_list</code>, not <code>x</code>)</li>
+            <li>Add comments explaining complex logic</li>
+            <li>Test your code thoroughly before submitting</li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 style="color: var(--accent2); margin-bottom: 12px;">💡 Implementation Tips</h3>
+          <ul style="color: #dbeafe; margin: 0;">
+            <li>Plan your data structures first (lists vs dicts)</li>
+            <li>Use functions to organize your code</li>
+            <li>Handle user input errors gracefully</li>
+            <li>Add helpful print statements for user feedback</li>
+          </ul>
+        </div>
+      </div>
+
+      <div style="margin-top: 16px; padding: 12px; background: rgba(0,0,0,0.2); border-radius: 8px;">
+        <h4 style="margin: 0 0 8px; color: #ffffff;">🎯 Success Checklist:</h4>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 8px;">
+          <label style="display: flex; align-items: center; gap: 8px; color: #dbeafe; font-size: 0.9rem;">
+            <input type="checkbox" style="margin: 0;"> All required features work
+          </label>
+          <label style="display: flex; align-items: center; gap: 8px; color: #dbeafe; font-size: 0.9rem;">
+            <input type="checkbox" style="margin: 0;"> Code is well-organized
+          </label>
+          <label style="display: flex; align-items: center; gap: 8px; color: #dbeafe; font-size: 0.9rem;">
+            <input type="checkbox" style="margin: 0;"> Uses appropriate data structures
+          </label>
+          <label style="display: flex; align-items: center; gap: 8px; color: #dbeafe; font-size: 0.9rem;">
+            <input type="checkbox" style="margin: 0;"> Handles edge cases
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <!-- LEFT: Activities -->
+    <main class="panel">
+      <h2 style="margin-top:0">🎯 Choose ONE Activity to Code</h2>
+      <p class="small" style="color: var(--accent); margin-bottom: 20px;"><strong>Pick one activity below and implement it as a complete Python program using lists and/or dictionaries.</strong></p>
+      <div class="activities" id="activities">
+        <div class="act"><div class="meta"><span class="chip">📝 List</span><strong>1. Grocery List Manager</strong></div><p>Create, update, and display items in a shopping list (add/remove/mark bought).</p></div>
+        <div class="act"><div class="meta"><span class="chip">🎬 List</span><strong>2. Favorite Movies</strong></div><p>Store favorite movies and allow adding, removing, and reordering titles.</p></div>
+        <div class="act"><div class="meta"><span class="chip">📅 List</span><strong>3. Weekly Schedule</strong></div><p>Represent weekly activities as a list and support editing entries for each day.</p></div>
+        <div class="act"><div class="meta"><span class="chip">👥 List</span><strong>4. Classroom Attendance</strong></div><p>Keep a list of student names, check presence, and show absent students.</p></div>
+        <div class="act"><div class="meta"><span class="chip">✅ List</span><strong>5. To‑Do List</strong></div><p>Manage tasks with priority and ability to mark complete or delete tasks.</p></div>
+
+        <div class="act"><div class="meta"><span class="chip">📞 Dict</span><strong>6. Contact Book</strong></div><p>Store names and phone numbers, search by name, and update contacts.</p></div>
+        <div class="act"><div class="meta"><span class="chip">📊 Dict</span><strong>7. Student Grades</strong></div><p>Store students and their grades; compute per-student averages.</p></div>
+        <div class="act"><div class="meta"><span class="chip">🌍 Dict</span><strong>8. Country Capitals</strong></div><p>Map country names to capitals and allow lookups and reverse lookups.</p></div>
+        <div class="act"><div class="meta"><span class="chip">🔤 Dict</span><strong>9. Word Counter</strong></div><p>Count word frequencies in a user-entered sentence using a dictionary.</p></div>
+        <div class="act"><div class="meta"><span class="chip">🌐 Dict</span><strong>10. Language Translator</strong></div><p>Map English words to another language and allow the user to translate words.</p></div>
+
+        <div class="act"><div class="meta"><span class="chip">🎵 List</span><strong>11. Playlist Manager</strong></div><p>Manage a playlist and reorder or remove songs.</p></div>
+        <div class="act"><div class="meta"><span class="chip">📈 List</span><strong>12. Exam Scores</strong></div><p>Store exam scores in a list and compute average, max, and min.</p></div>
+        <div class="act"><div class="meta"><span class="chip">📦 Dict</span><strong>13. Inventory System</strong></div><p>Keep product names and quantities and support restocking and sales.</p></div>
+        <div class="act"><div class="meta"><span class="chip">🎂 Dict</span><strong>14. Birthday Tracker</strong></div><p>Record birthdays and allow lookups by name and month.</p></div>
+        <div class="act"><div class="meta"><span class="chip">✈️ List</span><strong>15. Travel Bucket List</strong></div><p>List places to visit and mark items visited with dates or notes.</p></div>
+      </div>
+
+      <section style="margin-top:14px">
+        <h3 style="margin-bottom:6px">🎯 Your Coding Assignment</h3>
+        <p class="small"><strong>Choose ONE activity from the 15 above and implement it as a complete Python program.</strong> Use lists and/or dictionaries to store and manage your data. Create a working application that students can interact with through the terminal.</p>
+        <p class="small" style="margin-top: 8px;">Remember to explain your data model choices in your README — why did you choose lists vs dictionaries for your particular activity?</p>
+      </section>
+    </main>
+
+  </div>
+
+  <footer>
+    <div style="text-align: center; margin-bottom: 16px;">
+      <h3 style="margin: 0 0 8px; color: #ffffff; font-size: 1.2rem;">🚀 Ready to Start Coding Your Activity?</h3>
+      <p style="margin: 0; font-size: 1rem; color: #dbeafe;">Choose one activity, plan your code, and build something amazing!</p>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; margin-bottom: 16px;">
+      <div style="background: rgba(34,197,94,0.1); padding: 12px; border-radius: 8px; border: 1px solid rgba(34,197,94,0.3);">
+        <h4 style="margin: 0 0 8px; color: var(--accent);">💻 Development Tips</h4>
+        <ul style="margin: 0; padding-left: 16px; color: #dbeafe; font-size: 0.9rem;">
+          <li>Start with a simple version, then add features</li>
+          <li>Test each function as you build it</li>
+          <li>Use comments to explain your logic</li>
+          <li>Ask for help when you get stuck!</li>
+        </ul>
+      </div>
+      <div style="background: rgba(96,165,250,0.1); padding: 12px; border-radius: 8px; border: 1px solid rgba(96,165,250,0.3);">
+        <h4 style="margin: 0 0 8px; color: var(--accent2);">📝 Submission Checklist</h4>
+        <ul style="margin: 0; padding-left: 16px; color: #dbeafe; font-size: 0.9rem;">
+          <li>Working Python code file</li>
+          <li>README explaining your approach</li>
+          <li>Screenshots of your program running</li>
+        </ul>
+      </div>
+    </div>
+    <p style="margin: 8px 0 0; font-size: 0.9rem; opacity: 0.8; text-align: center;">
+      Choose wisely — you'll be coding this activity from scratch! Need help deciding? Ask your teacher for recommendations.
+    </p>
+  </footer>
+</body>
+</html>
